@@ -46,3 +46,35 @@ filterStatus.textContent = "Showing " + visibleCount + " " + selectedFilter + " 
 });
 
 });
+// Contact Form Validation
+const contactForm = document.querySelector("#contact-form");
+
+if (contactForm) {
+contactForm.addEventListener("submit", function(event) {
+event.preventDefault();
+
+const name = document.querySelector("#contact-name").value.trim();
+const email = document.querySelector("#contact-email").value.trim();
+const message = document.querySelector("#contact-message").value.trim();
+const error = document.querySelector("#form-error");
+const success = document.querySelector("#form-success");
+
+error.textContent = "";
+success.textContent = "";
+
+if (!name || !email || !message) {
+error.textContent = "Please complete all fields before submitting.";
+return;
+}
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if (!emailPattern.test(email)) {
+error.textContent = "Please enter a valid email address.";
+return;
+}
+
+success.textContent = "Thank you! Your form has been completed.";
+contactForm.reset();
+});
+}
