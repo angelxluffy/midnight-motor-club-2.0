@@ -112,7 +112,7 @@ margin: 22px 0 30px;
 .primary-button {
 display: inline-block;
 background: var(--accent);
-color: white;
+color: #090909;
 padding: 14px 25px;
 font-size: 12px;
 font-weight: bold;
